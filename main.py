@@ -14,7 +14,8 @@ LINE = SETUP + " " + PICKUP + " " + PUNCH
 
 # Gate: /output/entry.txt must be UTF-8 text of 1 to 280 characters,
 # one sentence only, no links, no wallet addresses.
-assert 1 <= len(LINE) <= 280, f"entry length {len(LINE)} outside 1-280"
+MAX_CHARS = 280
+assert 1 <= len(LINE) <= MAX_CHARS, f"entry length {len(LINE)} outside 1-{MAX_CHARS}"
 assert "\n" not in LINE, "entry must be a single line"
 assert LINE.count(".") == 1 and LINE.endswith("."), "entry must be one sentence"
 
